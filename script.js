@@ -38,8 +38,7 @@ function getCurrentCigaretteIndex() {
     const diffTime = today - START_DATE;
     const daysPassed = Math.floor(diffTime / (1000 * 60 * 60 * 24));
     
-    // Прямой порядок: сигарета 20 в первый день (индекс 0)
-    // Теперь первый день (daysPassed = 0) открывает индекс 0 (пожелание №1)
+    // Прямой порядок: индекс 0 = первое открытое пожелание
     let cigaretteIndex = daysPassed;
     
     // Не уходим за пределы
@@ -53,7 +52,7 @@ function getUnlockedIndices() {
     const currentIdx = getCurrentCigaretteIndex();
     if (currentIdx === -1) return [];
     
-    // Открываем все индексы от 0 до currentIdx (прямой порядок)
+    // Открываем все индексы от 0 до currentIdx
     const unlocked = [];
     for (let i = 0; i <= currentIdx; i++) {
         unlocked.push(i);
@@ -70,8 +69,6 @@ function renderWishes() {
     
     let remainingCigarettes = 20;
     if (currentCigIdx !== -1) {
-        // Сегодняшняя сигарета = currentCigIdx + 1
-        // Осталось = 20 - (currentCigIdx + 1)
         remainingCigarettes = 20 - (currentCigIdx + 1);
         if (remainingCigarettes < 0) remainingCigarettes = 0;
     }
@@ -86,7 +83,8 @@ function renderWishes() {
     const isStarted = (today >= START_DATE);
     
     wishesList.forEach((wish, idx) => {
-        const cigaretteNumber = idx + 1; // теперь сигарета 1 = индекс 0, сигарета 20 = индекс 19
+        // Номер сигареты: 20, 19, 18, ..., 1
+        const cigaretteNumber = wishesList.length - idx;
         const isUnlocked = unlocked.includes(idx);
         
         const card = document.createElement("div");
